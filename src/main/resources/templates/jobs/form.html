@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<div th:replace="layout :: layout(${isEdit} ? 'Cập nhật tin tuyển dụng' : 'Thêm tin tuyển dụng', ~{::section})">
+    <section>
+        <div class="mb-4">
+            <h1 class="h3" th:text="${isEdit} ? 'Cập nhật tin tuyển dụng' : 'Tạo tin tuyển dụng mới'">Form</h1>
+            <p class="text-muted mb-0">Thông tin càng chi tiết càng thu hút ứng viên.</p>
+        </div>
+        <form th:object="${jobPosting}"
+              th:action="${isEdit} ? @{/jobs/{id}(id=${jobPosting.id})} : @{/jobs}"
+              method="post" class="row g-3">
+            <div class="col-12">
+                <label for="title" class="form-label">Tiêu đề</label>
+                <input type="text" id="title" class="form-control"
+                       th:classappend="${#fields.hasErrors('title')} ? ' is-invalid'"
+                       placeholder="VD: Backend Developer (Java)"
+                       th:field="*{title}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}"
+                     th:errors="*{title}">Lỗi</div>
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Mô tả chi tiết</label>
+                <textarea id="description" rows="5" class="form-control"
+                          th:classappend="${#fields.hasErrors('description')} ? ' is-invalid'"
+                          placeholder="Mô tả công việc, yêu cầu, quyền lợi..."
+                          th:field="*{description}"></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}"
+                     th:errors="*{description}">Lỗi</div>
+            </div>
+            <div class="col-md-6">
+                <label for="location" class="form-label">Địa điểm</label>
+                <input type="text" id="location" class="form-control"
+                       th:classappend="${#fields.hasErrors('location')} ? ' is-invalid'"
+                       placeholder="Hà Nội / Remote"
+                       th:field="*{location}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('location')}"
+                     th:errors="*{location}">Lỗi</div>
+            </div>
+            <div class="col-md-6">
+                <label for="salary" class="form-label">Mức lương (không bắt buộc)</label>
+                <input type="text" id="salary" class="form-control"
+                       th:classappend="${#fields.hasErrors('salary')} ? ' is-invalid'"
+                       placeholder="VD: 25 - 35 triệu / tháng"
+                       th:field="*{salary}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('salary')}"
+                     th:errors="*{salary}">Lỗi</div>
+            </div>
+            <div class="col-md-6">
+                <label for="jobType" class="form-label">Loại công việc</label>
+                <select id="jobType" class="form-select"
+                        th:classappend="${#fields.hasErrors('jobType')} ? ' is-invalid'"
+                        th:field="*{jobType}">
+                    <option value="" disabled th:selected="${jobPosting.jobType == null}">-- Chọn loại công việc --</option>
+                    <option th:each="type : ${jobTypes}"
+                            th:value="${type}"
+                            th:text="${type.displayName}">
+                    </option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('jobType')}"
+                     th:errors="*{jobType}">Lỗi</div>
+            </div>
+            <div class="col-md-6">
+                <label for="company" class="form-label">Công ty</label>
+                <select id="company" class="form-select"
+                        th:classappend="${#fields.hasErrors('company')} ? ' is-invalid'"
+                        th:field="*{company.id}">
+                    <option value="" disabled th:selected="${jobPosting.company == null}">-- Chọn công ty --</option>
+                    <option th:each="company : ${companies}"
+                            th:value="${company.id}"
+                            th:text="${company.name}">
+                    </option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('company')}"
+                     th:errors="*{company}">Lỗi</div>
+            </div>
+            <div class="col-12 d-flex justify-content-between">
+                <a class="btn btn-outline-secondary" th:href="@{/jobs}">Hủy</a>
+                <button class="btn btn-primary" type="submit"
+                        th:text="${isEdit} ? 'Cập nhật tin' : 'Đăng tin'">Lưu</button>
+            </div>
+        </form>
+    </section>
+</div>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<div th:replace="layout :: layout('Tin tuyển dụng', ~{::section})">
+    <section>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Danh sách tin tuyển dụng</h1>
+                <p class="text-muted mb-0">Theo dõi toàn bộ tin đăng cùng công ty liên quan</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/jobs/new}">+ Thêm tin mới</a>
+        </div>
+
+        <form class="row g-2 align-items-center mb-4" th:action="@{/jobs}" method="get">
+            <div class="col-sm-8 col-md-6">
+                <input type="search" name="keyword" class="form-control"
+                       placeholder="Tìm theo tiêu đề..."
+                       th:value="${keyword}">
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-outline-primary" type="submit">Tìm kiếm</button>
+            </div>
+            <div class="col-auto" th:if="${keyword}">
+                <a class="btn btn-link" th:href="@{/jobs}">Xóa bộ lọc</a>
+            </div>
+        </form>
+
+        <div th:if="${#lists.isEmpty(jobPostings)}" class="alert alert-info">
+            Chưa có tin tuyển dụng nào. Hãy tạo tin mới để thu hút ứng viên.
+        </div>
+
+        <div th:if="${!#lists.isEmpty(jobPostings)}" class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Tiêu đề</th>
+                    <th scope="col">Công ty</th>
+                    <th scope="col">Địa điểm</th>
+                    <th scope="col">Loại</th>
+                    <th scope="col">Ngày đăng</th>
+                    <th scope="col" class="text-end">Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="job, stat : ${jobPostings}">
+                    <th scope="row" th:text="${stat.count}">1</th>
+                    <td>
+                        <a th:href="@{/jobs/{id}(id=${job.id})}" th:text="${job.title}" class="fw-semibold text-decoration-none">Tiêu đề</a>
+                    </td>
+                    <td th:text="${job.company.name}">Company</td>
+                    <td th:text="${job.location}">Location</td>
+                    <td th:text="${job.jobType.displayName}">Loại</td>
+                    <td th:text="${#temporals.format(job.postedDate, 'dd/MM/yyyy')}">01/01/2024</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary me-2"
+                           th:href="@{/jobs/{id}/edit(id=${job.id})}">Sửa</a>
+                        <form th:action="@{/jobs/{id}/delete(id=${job.id})}"
+                              method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Bạn có chắc chắn muốn xóa tin tuyển dụng này?');">
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</html>

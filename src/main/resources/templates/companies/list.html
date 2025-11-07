@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<div th:replace="layout :: layout('Quản lý công ty', ~{::section})">
+    <section>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h1 class="h3 mb-1">Danh sách công ty</h1>
+                <p class="text-muted mb-0">Quản lý toàn bộ đối tác đang đăng tin tuyển dụng</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/companies/new}">+ Thêm công ty</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(companies)}" class="alert alert-info">
+            Chưa có công ty nào được tạo. Hãy nhấn nút "Thêm công ty" để bắt đầu.
+        </div>
+
+        <div th:if="${!#lists.isEmpty(companies)}" class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Tên</th>
+                    <th scope="col">Địa chỉ</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Website</th>
+                    <th scope="col" class="text-end">Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="company, stat : ${companies}">
+                    <th scope="row" th:text="${stat.count}">1</th>
+                    <td th:text="${company.name}">Tên</td>
+                    <td th:text="${company.address}">Địa chỉ</td>
+                    <td>
+                        <a th:href="'mailto:' + ${company.email}" th:text="${company.email}">email@example.com</a>
+                    </td>
+                    <td>
+                        <span th:if="${company.website == null}" class="text-muted">Không có</span>
+                        <a th:if="${company.website != null}" th:href="${company.website}" th:text="${company.website}" target="_blank" rel="noopener noreferrer">Website</a>
+                    </td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary me-2"
+                           th:href="@{/companies/{id}/edit(id=${company.id})}">Sửa</a>
+                        <form th:action="@{/companies/{id}/delete(id=${company.id})}"
+                              method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Bạn có chắc chắn muốn xóa công ty này?');">
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</html>

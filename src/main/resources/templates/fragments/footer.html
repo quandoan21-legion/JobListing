@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer class="bg-light border-top py-3 mt-4" th:fragment="footer">
+    <div class="container d-flex justify-content-between flex-column flex-md-row align-items-center">
+        <span class="text-muted">&copy; [[${#temporals.format(#temporals.createNow(), 'yyyy')}]] Job Board</span>
+        <span class="text-muted">Ứng dụng quản lý tuyển dụng nội bộ</span>
+    </div>
+</footer>
+</body>
+</html>

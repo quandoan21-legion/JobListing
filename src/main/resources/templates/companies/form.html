@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<div th:replace="layout :: layout(${isEdit} ? 'Cập nhật công ty' : 'Thêm công ty', ~{::section})">
+    <section>
+        <div class="mb-4">
+            <h1 class="h3" th:text="${isEdit} ? 'Cập nhật công ty' : 'Thêm công ty mới'">Form</h1>
+            <p class="text-muted mb-0">Điền đầy đủ thông tin bên dưới để lưu vào hệ thống.</p>
+        </div>
+        <form th:object="${company}"
+              th:action="${isEdit} ? @{/companies/{id}(id=${company.id})} : @{/companies}"
+              method="post" class="row g-3">
+            <div class="col-12">
+                <label for="name" class="form-label">Tên công ty</label>
+                <input type="text" id="name" class="form-control"
+                       th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'"
+                       placeholder="VD: Codestar Việt Nam"
+                       th:field="*{name}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}"
+                     th:errors="*{name}">Lỗi</div>
+            </div>
+            <div class="col-12">
+                <label for="address" class="form-label">Địa chỉ</label>
+                <input type="text" id="address" class="form-control"
+                       th:classappend="${#fields.hasErrors('address')} ? ' is-invalid'"
+                       placeholder="Số 1 Đại Cồ Việt, Hà Nội"
+                       th:field="*{address}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('address')}"
+                     th:errors="*{address}">Lỗi</div>
+            </div>
+            <div class="col-md-6">
+                <label for="website" class="form-label">Website</label>
+                <input type="url" id="website" class="form-control"
+                       th:classappend="${#fields.hasErrors('website')} ? ' is-invalid'"
+                       placeholder="https://example.com"
+                       th:field="*{website}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('website')}"
+                     th:errors="*{website}">Lỗi</div>
+            </div>
+            <div class="col-md-6">
+                <label for="email" class="form-label">Email liên hệ</label>
+                <input type="email" id="email" class="form-control"
+                       th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                       placeholder="hr@example.com"
+                       th:field="*{email}">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}"
+                     th:errors="*{email}">Lỗi</div>
+            </div>
+            <div class="col-12 d-flex justify-content-between">
+                <a class="btn btn-outline-secondary" th:href="@{/companies}">Hủy</a>
+                <button class="btn btn-primary" type="submit"
+                        th:text="${isEdit} ? 'Cập nhật' : 'Lưu công ty'">Lưu</button>
+            </div>
+        </form>
+    </section>
+</div>
+</html>

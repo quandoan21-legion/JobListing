@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<div th:replace="layout :: layout(${jobPosting.title}, ~{::section})">
+    <section>
+        <a class="btn btn-link ps-0 mb-3" th:href="@{/jobs}">&larr; Quay lại danh sách</a>
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <h1 class="h3 mb-1" th:text="${jobPosting.title}">Tiêu đề</h1>
+                        <p class="text-muted mb-0" th:text="${jobPosting.company.name}">Tên công ty</p>
+                    </div>
+                    <span class="badge bg-secondary fs-6" th:text="${jobPosting.jobType.displayName}">Loại</span>
+                </div>
+                <hr>
+                <dl class="row">
+                    <dt class="col-sm-3">Địa điểm</dt>
+                    <dd class="col-sm-9" th:text="${jobPosting.location}">Hà Nội</dd>
+                    <dt class="col-sm-3">Mức lương</dt>
+                    <dd class="col-sm-9">
+                        <span th:if="${jobPosting.salary != null and !#strings.isEmpty(jobPosting.salary)}"
+                              th:text="${jobPosting.salary}">25 triệu</span>
+                        <span th:if="${jobPosting.salary == null or #strings.isEmpty(jobPosting.salary)}"
+                              class="text-muted">Trao đổi khi phỏng vấn</span>
+                    </dd>
+                    <dt class="col-sm-3">Ngày đăng</dt>
+                    <dd class="col-sm-9" th:text="${#temporals.format(jobPosting.postedDate, 'dd/MM/yyyy')}">01/01/2024</dd>
+                </dl>
+                <h2 class="h5 mt-4">Mô tả chi tiết</h2>
+                <p th:text="${jobPosting.description}">Mô tả</p>
+            </div>
+        </div>
+    </section>
+</div>
+</html>
